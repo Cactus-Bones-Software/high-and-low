@@ -2,7 +2,7 @@
 
 * **Canonical Version Source:** `package.json` (`version` field).
 * **Live System & Schema State:** `docs/state.md`
-* **Version Decision History:** `docs/decisions.md` (logs rationale for bumps).
+* **Standing Design Constraints:** `docs/decisions.md` (standing constraints only; does not log routine bumps).
 * **Release Artifacts:** Git tags (`vX.Y.Z`).
 
 ---

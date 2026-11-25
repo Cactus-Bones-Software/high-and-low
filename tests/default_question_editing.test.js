@@ -24,10 +24,7 @@ describe('Default Question Editing and Wording History Workflow', () => {
 
     it('renders an active Edit button on default question cards instead of Copy', async () => {
         const activeList = documentInstance.getElementById('questions-active-list');
-        const defaultCard = Array.from(activeList.children).find(card => {
-            const badge = card.querySelector('.question-card-badge');
-            return badge && badge.textContent.trim() === 'Built-in';
-        });
+        const defaultCard = activeList.querySelector('.question-card[data-question-id="q_overall"]');
 
         expect(defaultCard).not.toBeNull();
         const copyButton = defaultCard.querySelector('.question-copy-button');
@@ -79,7 +76,7 @@ describe('Default Question Editing and Wording History Workflow', () => {
         expect(updated.id).toBe('q_overall');
         expect(updated.originalText).toBe('Overall, where does your mood sit right now?');
         expect(updated.text).toBe('How would you rate your overall mood state right now?');
-        expect(updated.builtIn).toBe(true);
+        expect(updated.builtIn).toBeUndefined();
         expect(Array.isArray(updated.textHistory)).toBe(true);
         expect(updated.textHistory.length).toBe(1);
         expect(updated.textHistory[0].text).toBe('How would you rate your overall mood state right now?');

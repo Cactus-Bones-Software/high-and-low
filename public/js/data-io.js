@@ -493,6 +493,15 @@ export function mergeQuestionWithConflictCheck(store, incoming) {
             store.add(sanitizedIncoming);
             return;
         }
+        const incomingOriginalText = sanitizedIncoming.originalText;
+        const existingOriginalText = existing.originalText;
+        if (incomingOriginalText && existingOriginalText && incomingOriginalText !== existingOriginalText) {
+            console.warn(
+                `Question hash collision ignored for ID "${sanitizedIncoming.id}": ` +
+                `existing original text does not match incoming question.`
+            );
+            return;
+        }
         if ((sanitizedIncoming.updatedAt || '') > (existing.updatedAt || '')) {
             store.put(sanitizedIncoming);
         }

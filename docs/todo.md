@@ -610,7 +610,7 @@ just native `<script type="module">`, staying within the vanilla-only constraint
   - Remove or correct any rule the code does not follow, or record the discrepancy as a bug in Phase 7.
 
 
-- [ ] **Task 8.8: Documentation Consistency Pass**
+- [x] **Task 8.8: Documentation Consistency Pass**
   - Fix contradictions between the docs and the code or each other, verifying against the code each time:
     - `docs/dataset-guidelines.md` schema is outdated: no `originalText`, `tags`, or `responseType`; uses `menuSide`
       and `contrast: "low"`; shows `seedVersion: 3`.

@@ -28,16 +28,16 @@ Current Version: `3`
 * **Record Structure**: `{ key: string, value: any }`
 * **Managed Keys**:
 
-| Key                 | Type           | Allowed Values              | Description                                              |
-|---------------------|----------------|-----------------------------|----------------------------------------------------------|
-| `activeQuestionSet` | `string[]`     | Array of Question IDs       | Ordered list of question IDs appearing in active tracker |
-| `theme`             | `string`       | `'system'\|'dark'\|'light'` | Color theme preference                                   |
-| `contrast`          | `string`       | `'standard'` or `'high'`    | Contrast mode                                            |
-| `handedness`        | `string`       | `'right'\|'left'`           | Menu and non-dominant action alignment                   |
-| `holdDelay`         | `string`       | `'enabled'\|'disabled'`     | 1.5s hold-to-confirm barrier on touch actions            |
-| `language`          | `string`       | `'en'` (expandable)         | Active user interface language preference                |
-| `lastBackupAt`      | `string\|null` | ISO-8601 string or `null`   | ISO-8601 timestamp of last successful backup export      |
-| `seedVersion`       | `number`       | Integer (e.g. `4`)          | Tracks built-in default question seeding                 |
+| Key                 | Type       | Allowed Values              | Description                                              |
+|---------------------|------------|-----------------------------|----------------------------------------------------------|
+| `activeQuestionSet` | `string[]` | Array of Question IDs       | Ordered list of question IDs appearing in active tracker |
+| `theme`             | `string`   | `'system'\|'dark'\|'light'` | Color theme preference                                   |
+| `contrast`          | `string`   | `'low'\|'high'`             | Contrast mode                                            |
+| `handedness`        | `string`   | `'right'\|'left'`           | Menu and non-dominant action alignment                   |
+| `holdDelay`         | `string`   | `'enabled'\|'disabled'`     | 1.5s hold-to-confirm barrier on touch actions            |
+| `language`          | `string`   | `'en'` (expandable)         | Active user interface language preference                |
+| `lastBackupAt`      | `string\|null` | ISO-8601 string or `null` | ISO-8601 timestamp of last successful backup export      |
+| `seedVersion`       | `number`   | Integer (e.g. `4`)          | Tracks built-in default question seeding                 |
 
 *Note: `handedness`, `holdDelay`, and `language` preferences are also mirrored in `localStorage` for pre-render access.*
 
@@ -261,7 +261,7 @@ export const STATE = {
 │
 ├── docs/
 │   ├── state.md               # Current stack, schemas, config keys, and file layout (THIS FILE)
-│   ├── decisions.md           # Append-only design rationale & locked decision history
+│   ├── decisions.md           # Standing design constraints & reasoning (edited/deleted when superseded)
 │   ├── todo.md                # Task backlog & development roadmap (source of truth for progress)
 │   ├── dataset-guidelines.md  # Synthetic clinical dataset generation specification
 │   └── versioning.md          # Semantic versioning policy, pre-1.0 rules & bump matrix
@@ -270,7 +270,7 @@ export const STATE = {
 │   ├── index.html             # Single-page HTML canvas structure and modal dialogs
 │   ├── style.css              # Consolidated stylesheet (tokens, themes, components, layouts)
 │   ├── manifest.json          # PWA web application manifest
-│   ├── sw.js                  # Offline service worker (precache & network-first strategy, CACHE_NAME v10)
+│   ├── sw.js                  # Offline service worker (precache & network-first strategy, CACHE_NAME v11)
 │   ├── icons/                 # PWA and browser icon assets
 │   │   ├── favicon.ico        # Desktop favicon
 │   │   ├── favicon.png        # PNG favicon
@@ -310,10 +310,11 @@ export const STATE = {
     ├── checkin_persistence.test.js
     ├── csv_export.test.js
     ├── data_backup.test.js
+    ├── decisions_enforcement.test.js
     ├── drawer.test.js
     ├── erase_data.test.js
     ├── export_dialog.test.js
-    ├── graph-math.test.js
+    ├── graph_math.test.js
     ├── graph_controls.test.js
     ├── graph_gestures_commit.test.js
     ├── graph_gestures_input.test.js
@@ -330,10 +331,11 @@ export const STATE = {
     ├── question_response_type_dialog.test.js
     ├── question_response_type_schema.test.js
     ├── questions.test.js
-    ├── questions-view.test.js
+    ├── questions_view.test.js
     ├── removed_questions.test.js
     ├── selective_backup.test.js
     ├── service_worker.test.js
     ├── transitions.test.js
+    ├── wording_markers.test.js
     └── synthetic-dataset.json
 ```
