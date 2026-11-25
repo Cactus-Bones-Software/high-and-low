@@ -2,14 +2,16 @@
 
 ## Task Backlog
 
-### Phase 1: Storage Layer & Data Safety (IndexedDB Engine)
+### Group: Storage Layer & Data Safety (IndexedDB Engine)
 - [x] **Task 1.1: IndexedDB Fallback & Error Handling**
-  - Implement robust browser support checks for `window.indexedDB` inside `app.js`.
-  - Add error handling fallbacks so that if IndexedDB is blocked or private browsing prevents access, the user is gracefully alerted rather than experiencing a broken app state.
+  - Implement robust browser support checks for `window.indexedDB` inside `public/js/storage/db.js`.
+  - Add error handling fallbacks so that if IndexedDB is blocked or private browsing prevents access, the user is
+    gracefully alerted rather than experiencing a broken app state.
 
 - [x] **Task 1.2: Advanced Data Merge & De-duplication Logic**
-  - Refine `handleFileImport` in `app.js` to handle both `replace` and `merge` modes cleanly.
-  - Implement millisecond-level exact matching on incoming log timestamps during merge operations to skip identical duplicates while appending unique historical logs without key collisions.
+  - Refine `handleFileImport` in `public/js/data-io.js` to handle both `replace` and `merge` modes cleanly.
+  - Implement millisecond-level exact matching on incoming entry timestamps during merge operations to skip identical
+    duplicates while appending unique historical entries without key collisions.
 
 - [x] **Task 1.3: "Testing only" banner**
   - Implement a bright yellow banner with bold black text that informs any user that the version they are looking at is for testing only and should not be used for psychiatric purposes.
@@ -18,10 +20,12 @@
 
 ---
 
-### Phase 2: User Interface & Accessibility Refinements
+### Group: User Interface & Accessibility Refinements
 - [x] **Task 2.1: Dynamic System Theme Listener**
-  - Extend the theme switcher in `app.js` and `style.css` to listen for system-level dark/light mode preference changes (`window.matchMedia('(prefers-color-scheme: dark)')`).
-  - Ensure the theme transitions seamlessly when `data-theme="system"` is set without losing border visibility or color contrast.
+  - Extend the theme switcher in `public/js/ui/settings-menu.js` and `style.css` to listen for system-level
+    dark/light mode preference changes (`window.matchMedia('(prefers-color-scheme: dark)')`).
+  - Ensure the theme transitions seamlessly when `data-theme="system"` is set without losing border visibility or
+    color contrast.
 
 - [x] **Task 2.2: Keyboard & Screen Reader Accessibility Pass**
   - Audit `index.html` to ensure all 1–5 scale buttons, hold actions, and utility triggers have proper `aria-label`, `role="button"`, and tabindex attributes.
@@ -66,8 +70,10 @@
   - Write automated tests to verify that restoring the active view or session state on a load immediately applies classes without triggering unwanted entry animations.
 
 - [x] **Task 2.12: Unified Terminology & UI Copy Alignment**
-  - Audit and harmonize all user-facing messages, completion screens, dialog prompts, button labels, and screen-reader announcements across `index.html` and `app.js`.
-  - Enforce the project taxonomy: standardize on **"Check-In"** for the user action/interaction and **"Entry"** for the stored historical record, removing confusing or conflicting aliases ("Session", "Quiz", "Test", and ambiguous "Log").
+  - Audit and harmonize all user-facing messages, completion screens, dialog prompts, button labels, and screen-reader
+    announcements across `index.html` and `public/js/`.
+  - Enforce the project taxonomy: standardize on **"Check-In"** for the user action/interaction and **"Entry"** for the
+    stored historical record, removing confusing or conflicting aliases ("Session", "Quiz", "Test", and ambiguous "Log").
   - Ensure completion feedback (e.g. "Check-In recorded. Rest easy.") and navigation cues cleanly reflect this standard without ambiguity.
 
 - [x] **Task 2.13: Drawer "Restart Check-In" Action**
@@ -172,29 +178,38 @@
 
 ---
 
-### Phase 3: Analytics & Data Visualization
+### Group: Analytics & Data Visualization
 
-Patients and psychiatrists need a way to actually read the collected data back, not just record it. This phase adds a line-graph analytics view behind the navigation drawer. Each task below is scoped to a single concern — pull only the task you're working on into context rather than the whole phase.
+Patients and psychiatrists need a way to actually read the collected data back, not just record it. This group adds a
+line-graph analytics view behind the navigation drawer. Each task below is scoped to a single concern — pull only the
+task you're working on into context rather than the whole group.
 
 - [x] **Task 3.1: Question schema — add `shortLabel`**
-  - Add a `shortLabel` field (2–3 words) to the question object, separate from the full `text`. Hardcode a `shortLabel` for each of the 7 `DEFAULT_QUESTIONS` in `app.js`.
-  - Add a "Short label" input to the custom-question authoring form in `index.html`/`app.js`, required alongside the existing text field. Surface it in the live preview.
+  - Add a `shortLabel` field (2–3 words) to the question object, separate from the full `text`. Hardcode a
+    `shortLabel` for each of the 7 `DEFAULT_QUESTIONS` in `public/js/questions.js`.
+  - Add a "Short label" input to the custom-question authoring form in `index.html` and `public/js/ui/question-view.js`,
+    required alongside the existing text field. Surface it in the live preview.
   - This is a pure data-layer task — no chart or graph code here.
 
 - [x] **Task 3.2: History view scaffold**
-  - Add a new `app-canvas` view (`#history-canvas`) reachable from the main drawer, wired into the existing orthogonal-slide transition system.
-  - No chart rendering yet — just the empty canvas, navigation entry point, and a query that pulls `logs` + `questions` for the active question set into memory.
+  - Add a new `app-canvas` view (`#history-canvas`) reachable from the main drawer, wired into the existing
+    orthogonal-slide transition system.
+  - No chart rendering yet — just the empty canvas, navigation entry point, and a query that pulls `entries` +
+    `questions` for the active question set into memory.
 
 - [x] **Task 3.3: Line graph rendering engine**
-  - Render one line per active question across its answered scores over time on a single shared 1–5 y-axis, using the `logs` + `questions` data loaded in Task 3.2.
-  - Reuse the existing curve-to-color mapping conventions already established for `more-is-better` / `less-is-better` / `middle-is-best` where sensible.
+  - Render one line per active question across its answered scores over time on a single shared 1–5 y-axis, using the
+    `entries` + `questions` data loaded in Task 3.2.
+  - Reuse the existing curve-to-color mapping conventions already established for `more-is-better` / `less-is-better`
+    / `middle-is-best` where sensible.
 
 - [x] **Task 3.4: Skipped-vs-absent gap handling in the graph**
   - A `status:"skipped"` record (`score:null`) must render as a visible break in that question's line for that day.
-  - A day with no record at all (question wasn't in the active set / didn't exist yet) must also render as a gap, but must be visually distinguishable from a skip.
+  - A day with no record at all (question wasn't in the active set / didn't exist yet) must also render as a gap, but
+    must be visually distinguishable from a skip.
     - A psychiatrist needs to be able to tell "chose not to answer" from "wasn't asked."
 
-- [x] **Task 3.4b: Intra-day & multi-log timeline scaling + continuous zero-reload check-in flow**
+- [x] **Task 3.4b: Intra-day & multi-entry timeline scaling + continuous zero-reload check-in flow**
   - Continuous chronological X-axis timeline scaling proportional to elapsed time between check-ins (`(t - t_min) / (t_max - t_min)`), properly rendering multiple check-ins recorded on the same day and irregular multi-day intervals.
   - Adaptive X-axis tick labels and tooltips surfacing hour/minute timestamps for intraday records and clean date labels for multi-day spans.
   - Seamless in-app check-in reset workflow ("Record Another Check-In" on the completion screen and automatic reset on returning to Mood Tracker) without requiring page reloads or full PWA restarts.
@@ -215,7 +230,8 @@ Patients and psychiatrists need a way to actually read the collected data back, 
   - Add "Show all" / "Clear all" utility buttons above the legend for a fast reset.
 
 - [x] **Task 3.9: Notes indicator on the graph timeline**
-  - Show a small marker under any day that has a non-null `note` field on its log entry (notes are a single string per log, not tied to one question — do not try to plot them as a data series).
+  - Show a small marker under any day that has a non-null `note` field on its entry (notes are a single string per
+    entry, not tied to one question — do not try to plot them as a data series).
   - Tapping the marker reveals the note text.
 
 - [x] **Task 3.10: Timeline timeframe presets and responsive horizontal scrolling**
@@ -256,13 +272,13 @@ Patients and psychiatrists need a way to actually read the collected data back, 
 
 ---
 
-### Phase 4: Architectural Concerns & Code Modularization
+### Group: Architectural Concerns & Code Modularization
 
 `app.js` has grown to a single ~2,500-line file mixing storage, business logic, and DOM rendering in one global scope,
 which makes individual pieces hard to test in isolation. (`tests/test-utils.js` currently has to eval the whole file
 into jsdom rather than importing discrete units) It also makes large functions like `renderLineGraph` do too many
-unrelated things at once. This phase splits `app.js`into focused ES modules under `public/js/` — no bundler or compiler,
-just native `<script type="module">`, staying within the vanilla-only constraint in `AGENTS.md`.
+unrelated things at once. This group splits `app.js` into focused ES modules under `public/js/` — no bundler or
+compiler, just native `<script type="module">`, staying within the vanilla-only constraint in `AGENTS.md`.
 
 - [x] **Task 4.1: Module scaffold + foundation layer**
   - Create `public/js/` and extract `utils.js` (`escapeHTML`, `safeRAF`), `state.js` (the `STATE` singleton),
@@ -321,7 +337,7 @@ just native `<script type="module">`, staying within the vanilla-only constraint
 
 ---
 
-### Phase 5: Question Library & Management
+### Group: Question Library & Management
 
 - [x] **Task 5.1: Database Schema & Default Question Tags**
   - Add `tags` (array of strings, e.g., `["Energy", "Somatic"]`, `["Mood", "Affect"]`) to the question object schema in IndexedDB.
@@ -473,7 +489,7 @@ just native `<script type="module">`, staying within the vanilla-only constraint
 ---
 
 
-### Phase 6: Offline Capabilities & PWA Readiness
+### Group: Offline Capabilities & PWA Readiness
 - [x] **Task 6.1: Service Worker Implementation**
   - Create a lightweight vanilla service worker (`sw.js`) to cache static assets (`index.html`, `style.css`, `js/*.js`, `manifest.json`).
   - Verify and test service worker registration in `public/js/main.js` to enable 100% offline functionality.
@@ -503,7 +519,7 @@ just native `<script type="module">`, staying within the vanilla-only constraint
 
 ---
 
-### Phase 7: Bugs and Issues
+### Group: Bugs and Issues
 
 - [ ] **7.1**: Buttons in dialogs sometimes have the hold-to-actuate effect, even if they do not need to be held.
 
@@ -524,142 +540,9 @@ just native `<script type="module">`, staying within the vanilla-only constraint
   install handler's `try/catch`, hiding real precache failures. Remove the nonexistent entries and confirm offline
   start still works. Bump `CACHE_NAME`.
 
-### Phase 8: Documentation & Final Cleanup
-- [x] **Task 8.1: Code Base JSDoc & Architectural Comments**
-  - Perform a complete documentation pass across all modular ES files in `public/js/` (`storage/db.js`, `checkin.js`, `data-io.js`, `questions.js`, `ui/*.js`), adding JSDoc comments to all core functions (`initDatabase`, `renderCurrentQuestion`, `exportAllDataAndConfig`, `handleFileImport`).
+---
 
-- [x] **Task 8.2: Workspace File Cleanup**
-  - Remove any unneeded project boilerplate files (such as `index.js` if created by IDE defaults) and verify the repository remains strictly clean vanilla files.
-  - In `package.json`, remove the `dev`/`build` scripts that invoke `vite` — `vite` isn't a declared dependency, and those scripts contradict the "no compilers" stack rule in `AGENTS.md`.
-
-- [ ] **Task 8.3: Internationalization & Localization Pass**
-  - Extract all hardcoded user-facing UI strings across `index.html` and `public/js/` modules into a centralized translation dictionary.
-  - Implement language switching and localization readiness for questions, controls, navigation, and settings interface elements.
-
-- [x] **Task 8.3.1: Localization Design Decision — Built-In Question Translation (Developer Decision Required)**
-  - Do this before or at the start of Task 8.3. **Stop and ask the developer.** `docs/decisions.md` says question
-    `id` and `originalText` are immutable and custom IDs are hashes of `originalText`, so translating built-in
-    questions by overwriting stored `text` would violate the model.
-  - Proposal to confirm: built-in questions resolve their `text`, `shortLabel`, and endpoint labels from translation
-    keys at render time (keyed by `id`), while custom and user-edited questions display their stored text
-    untranslated. Decide what happens when a user has edited a built-in's copy, what backups contain, and whether
-    `SEED_VERSION` needs a bump.
-  - Record the outcome in `docs/decisions.md` and the schema impact in `docs/state.md`.
-  - The "user has edited a built-in's copy" question is settled by Tasks 5.12.1 and 5.12.2: an edited default
-    shows its stored text untranslated, and an unedited one resolves from the locale dictionary by `id`. Record
-    that here once those tasks land.
-
-- [x] **Task 8.3.2: Locale-Aware Dates and Document Language**
-  - `formatEntryDateTime`, `formatTickDate`, and related helpers in `ui/history-graph.js` use no `Intl` APIs. Route
-    all date/time display (graph ticks, tooltips, note markers, Data view dates) through `Intl.DateTimeFormat` using
-    the active locale.
-  - Keep `<html lang>` and `dir` in sync with the selected language at startup and on language change.
-  - Add tests for at least two locales, including a different date order and 12/24-hour convention.
-
-- [x] **Task 8.3.3: Localize Static Files and Offline Caching**
-  - `index.html` `<title>` and meta description, the testing banner, and `manifest.json` `name`/`description` are
-    not reachable by the translation dictionary. Localize `<title>` and the banner from JS, and decide (and
-    document in `docs/state.md`) how the single `manifest.json` is handled (default-locale only, or per-locale files).
-  - Add every locale file to `PRECACHE_ASSETS` in `sw.js` and bump `CACHE_NAME`. This must pass the Task 6.4 test.
-  - Persist the chosen language as a new `language` config key (mirror it in `localStorage` for pre-render access,
-    like `handedness`); update `docs/state.md` and check `docs/versioning.md`.
-
-- [ ] **Task 8.3.4: Translation Glossary and Key-Parity Test**
-  - Done: `docs/glossary.md` lists the main English terms and the intended impact of each, and
-    `docs/translation-guide.md` explains the tone. Both are guidance for translators, not per-language word tables.
-  - Locales are JSON-only (see `docs/decisions.md`); the test reads every locale listed in
-    `public/locales/manifest.json`.
-  - Add a test asserting that every locale defines exactly the same keys as the default locale, that no value is
-    empty, and that interpolation placeholders match across locales.
-
-- [ ] **Task 8.3.5: Right-to-Left Layout Review (Only When an RTL Locale Is Added)**
-  - Convert physical CSS properties (`margin-left`, `left`, `text-align: left`, etc.) to logical ones where needed.
-  - Decide whether `handedness` stays a physical left/right setting under RTL (it should, because it describes the
-    user's hand, not reading direction) and verify the menu, edit buttons, and graph axes still behave correctly.
-  - Do not start this until an RTL locale actually exists.
-
-- [x] **Task 8.4: Shared Test Harness & Helper Utilities**
-  - Extract repetitive JSDOM bootstrapping, IndexedDB mocking, matchMedia/serviceWorker polyfills, and helper functions into a centralized `tests/test-utils.js` harness.
-  - Refactor all test suites (`drawer.test.js`, `graph.test.js`, `session_persistence.test.js`, `transitions.test.js`) to consume the shared harness, eliminating code duplication and WebStorm inspection warnings.
-
-- [x] **Task 8.5: Rename `STATE.historyTimeRange` to Reflect Zoom-Preset Semantics**
-  - Timeframe filtering was retired (Tasks 9.2–9.3), but `STATE.historyTimeRange` (`public/js/state.js`) still uses
-    the filter-era name and the `'7d' | '14d' | '30d' | '90d' | 'all'` comment. It now records only which zoom-preset
-    button is active.
-  - Rename it to something accurate (e.g. `historyActiveZoomPreset`) in `state.js`, `ui/history-graph.js`,
-    `tests/graph.test.js`, and `tests/test-utils.js`. Keep behavior identical.
-  - Update the `STATE` block in `docs/state.md` in the same edit so the field name and comment match the code.
-
-- [x] **Task 8.6: Retire Legacy `menuSide` Config Fallback**
-  - `handedness` replaced `menuSide` (the handedness decision), but `ui/settings-menu.js` still reads
-    `getConfig('menuSide')` and `localStorage 'menuSide'` as fallbacks, and `tests/handedness.test.js` (test 5)
-    covers them.
-  - Decide whether to migrate on load (copy any existing `menuSide` value into `handedness`, then delete the legacy
-    key from IndexedDB and `localStorage`) or drop the fallback outright. Removing it without migrating would
-    silently reset handedness for existing users, so a one-time migration is the safer default.
-  - Remove the fallback reads, update or replace the backward-compatibility test, and confirm `docs/state.md` lists
-    only `handedness` (it already does).
-  - Note: deleting a stored config key is a schema/config change, so check `docs/versioning.md` for whether a bump
-    is needed.
-
-- [ ] **Task 8.7: Verify `decisions.md` Against the Code and Tests**
-  - `docs/decisions.md` was rewritten as standing constraints rather than a dated log. Confirm that each rule matches
-    current behavior, and that each `(Enforced in: ...)` reference points at a real test.
-  - Add tests for any rule that has no enforcement (candidates: the `score: 0` / `-1` sentinel ban, the
-    `SEED_VERSION` bump requirement, the no-hard-delete rule for questions, and export including archived questions).
-  - Remove or correct any rule the code does not follow, or record the discrepancy as a bug in Phase 7.
-
-
-- [x] **Task 8.8: Documentation Consistency Pass**
-  - Fix contradictions between the docs and the code or each other, verifying against the code each time:
-    - `docs/dataset-guidelines.md` schema is outdated: no `originalText`, `tags`, or `responseType`; uses `menuSide`
-      and `contrast: "low"`; shows `seedVersion: 3`.
-    - `docs/state.md` calls `decisions.md` "append-only"; `docs/versioning.md` says it "logs rationale for bumps".
-      Both contradict `AGENTS.md` and the header of `decisions.md`.
-    - `docs/state.md` documents `contrast` as `'standard'` or `'high'`, but `index.html` uses `data-contrast="low"`.
-      Determine which is correct, and fix the docs or file a bug in Phase 7.
-    - `biome.json` uses `lineWidth: 100`; `AGENTS.md` specifies a 120-column limit. Align them.
-    - `docs/todo.md`: Phase 8 appears before Phase 9; Task 8.4 references a
-      nonexistent `session_persistence.test.js`; several older tasks still mention `app.js` and `logs` where the code
-      now uses modules and `entries`.
-  - Docs-only change; no version bump.
-
-- [ ] **Task 8.9: Record Product Non-Goals in `decisions.md` (Developer Decision Required)**
-  - **Ask the developer which of these are permanent non-goals** before writing anything: push notifications or
-    reminders, accounts or cloud sync (the README says others may fork for this), analytics or telemetry of any
-    kind, and advertising.
-  - For each confirmed item, add a standing-constraint entry to `docs/decisions.md` in the existing
-    **Rule.** Why. format, so future agents stop and ask rather than re-litigating it.
-
-- [ ] **Task 8.10: CI — Run Tests and Lint Before Deploy**
-  - `.github/workflows/static.yml` deploys `public/` to Pages on every push to `main` without running `npm test` or
-    `npm run lint`. Add a workflow (or a prior job in the same one) that runs `npm ci`, `npm run lint`, and
-    `npm test`, also on pull requests, and make the deploy job depend on it.
-  - Dev dependencies are acceptable here; do not introduce any runtime dependency or build step for `public/`.
-
-- [ ] **Task 8.11: Repository Community and Policy Files**
-  - Add a `SECURITY.md` (how to report a vulnerability or a privacy issue) and a `CONTRIBUTING.md` that points to
-    `AGENTS.md`, `docs/decisions.md`, and the donation terms ("donors have no influence on development").
-  - Add a plain-language privacy statement (what is stored, where, that nothing is transmitted) and link it from
-    the README and the Task 2.14 About view.
-
-- [ ] **Task 8.12: Custom Domain Setup**
-  - The README reserves `high-and-low.app` (primary) and `highandlow.app` (secondary). Add a `public/CNAME` file,
-    document the DNS and GitHub Pages settings steps, and configure the secondary domain to redirect to the primary.
-  - Verify the service worker scope, `manifest.json` `start_url`, and all asset paths still work on both the domain
-    root and the old sub-path (per the relative-path convention in `AGENTS.md`).
-
-- [ ] **Task 8.13: 1.0 Readiness Checklist**
-  - Track the prerequisites in `docs/versioning.md` as concrete steps: remove the testing banner (Task 1.3 switch in
-    `style.css`), declare the `HighAndLowDB` schema and backup format stable with a documented migration policy,
-    confirm Tasks 7.1–7.4 are closed, and confirm the About, privacy, and safety-resource decisions (Tasks 2.14,
-    2.16, 8.11) are done.
-  - Note the professional mental-health and accessibility reviews from the README as recommended, and decide
-    explicitly whether they block 1.0.
-  - Do not bump to 1.0.0 as part of this task; it only produces the checklist.
-
-
-### Phase 9: History View — Uniform Time-Scale Rendering & Gesture Zoom
+### Group: History View — Uniform Time-Scale Rendering & Gesture Zoom
 
 Design context: the graph currently sizes its total width from `(entryCount - 1) * pointSpacing` (a fixed
 pixel reservation per *entry*), while placing each point by its real elapsed *time* — two unrelated rulers
@@ -673,7 +556,7 @@ and zoom operate on consistently, and add continuous gesture-driven zoom on top 
     (`(entryCount - 1) * pointSpacing`) with a single exported base-scale constant expressed as pixels per unit
     of real elapsed time (e.g. pixels per hour).
   - Every point's x-position must derive purely from `(entryTime - originTime) * scale`, at the current zoom
-    level — not from entry index or entry count. This is the single source of truth the rest of Phase 9 builds
+    level — not from entry index or entry count. This is the single source of truth the rest of this group builds
     on; keep it a plain exported constant so it stays easy to tune later without touching call sites.
 - [x] **Task 9.2: Retire Timeframe-Based Entry Filtering**
   - In `computeGraphLayout()`, remove the `timeRange` cutoff filtering (`filteredEntries` windowing for
@@ -731,7 +614,7 @@ and zoom operate on consistently, and add continuous gesture-driven zoom on top 
     only once per full gesture, not per frame.
 
 
-### Phase 10: Test Suite Health & Maintainability
+### Group: Test Suite Health & Maintainability
 
 Advisory review (Oct 2026) found the suite is not full of redundant tests, but it is expensive to run and to maintain:
 every test boots the full app via `setupTestDOM()`, `tests/test-utils.js` re-exports ~100 functions onto `window.*`,
@@ -739,7 +622,7 @@ every test boots the full app via `setupTestDOM()`, `tests/test-utils.js` re-exp
 files (`graph.test.js`, `graph_gestures.test.js`, `question_response_type.test.js`) hold ~40% of all test code,
 organized by roadmap task number rather than by behavior.
 
-Rules for every task in this phase:
+Rules for every task in this group:
 - **Test-only.** Do not edit anything under `public/`. If a task seems to require it, stop and ask. No version bump and
   no `docs/state.md` change unless the task says so.
 - **Do not lose coverage.** The test count (`npm test` summary) must be identical before and after, except in Task 10.8,
@@ -828,7 +711,7 @@ Rules for every task in this phase:
   - Remove a test only if every assertion in it is already made by another test that would fail for the same
     regression. If in doubt, keep it.
   - In the hand-off message, list each removed test with the name of the test that still covers it. This is the only
-    task in the phase allowed to change the test count.
+    task in the group allowed to change the test count.
 
 - [x] **Task 10.9: Behavior-Based Test Names**
   - Rename every `describe`/`it` title that carries a roadmap reference (`(Task 3.5)`, `Task 5.10.1:`, `Task 9.7`) or a
@@ -843,6 +726,150 @@ Rules for every task in this phase:
     isolation controls, timeframe/zoom/NOW controls, layout math (already `graph-math.test.js` after Task 10.4),
     gesture input, gesture commit; question response type schema, authoring dialog, tracker input deck.
   - Helpers shared by more than one new file move to `tests/test-utils.js`; helpers used by one file stay in it.
-  - Keep `tests/questions.test.js` and `tests/localization.test.js` where they are (see phase rules). If
+  - Keep `tests/questions.test.js` and `tests/localization.test.js` where they are (see group rules). If
     `docs/state.md` lists individual test files, update it in the same edit.
   - Move only: assertions and test count must be identical before and after.
+
+---
+
+### Group: Documentation & Final Cleanup
+- [x] **Task 8.1: Code Base JSDoc & Architectural Comments**
+  - Perform a complete documentation pass across all modular ES files in `public/js/` (`storage/db.js`, `checkin.js`,
+    `data-io.js`, `questions.js`, `ui/*.js`), adding JSDoc comments to all core functions (`initDatabase`,
+    `renderCurrentQuestion`, `exportAllDataAndConfig`, `handleFileImport`).
+
+- [x] **Task 8.2: Workspace File Cleanup**
+  - Remove any unneeded project boilerplate files (such as `index.js` if created by IDE defaults) and verify the
+    repository remains strictly clean vanilla files.
+  - In `package.json`, remove the `dev`/`build` scripts that invoke `vite` — `vite` isn't a declared dependency, and
+    those scripts contradict the "no compilers" stack rule in `AGENTS.md`.
+
+- [ ] **Task 8.3: Internationalization & Localization Pass**
+  - Extract all hardcoded user-facing UI strings across `index.html` and `public/js/` modules into a centralized
+    translation dictionary.
+  - Implement language switching and localization readiness for questions, controls, navigation, and settings interface
+    elements.
+
+- [x] **Task 8.3.1: Localization Design Decision — Built-In Question Translation (Developer Decision Required)**
+  - Do this before or at the start of Task 8.3. **Stop and ask the developer.** `docs/decisions.md` says question
+    `id` and `originalText` are immutable and custom IDs are hashes of `originalText`, so translating built-in
+    questions by overwriting stored `text` would violate the model.
+  - Proposal to confirm: built-in questions resolve their `text`, `shortLabel`, and endpoint labels from translation
+    keys at render time (keyed by `id`), while custom and user-edited questions display their stored text
+    untranslated. Decide what happens when a user has edited a built-in's copy, what backups contain, and whether
+    `SEED_VERSION` needs a bump.
+  - Record the outcome in `docs/decisions.md` and the schema impact in `docs/state.md`.
+  - The "user has edited a built-in's copy" question is settled by Tasks 5.12.1 and 5.12.2: an edited default
+    shows its stored text untranslated, and an unedited one resolves from the locale dictionary by `id`. Record
+    that here once those tasks land.
+
+- [x] **Task 8.3.2: Locale-Aware Dates and Document Language**
+  - `formatEntryDateTime`, `formatTickDate`, and related helpers in `ui/history-graph.js` use no `Intl` APIs. Route
+    all date/time display (graph ticks, tooltips, note markers, Data view dates) through `Intl.DateTimeFormat` using
+    the active locale.
+  - Keep `<html lang>` and `dir` in sync with the selected language at startup and on language change.
+  - Add tests for at least two locales, including a different date order and 12/24-hour convention.
+
+- [x] **Task 8.3.3: Localize Static Files and Offline Caching**
+  - `index.html` `<title>` and meta description, the testing banner, and `manifest.json` `name`/`description` are
+    not reachable by the translation dictionary. Localize `<title>` and the banner from JS, and decide (and
+    document in `docs/state.md`) how the single `manifest.json` is handled (default-locale only, or per-locale files).
+  - Add every locale file to `PRECACHE_ASSETS` in `sw.js` and bump `CACHE_NAME`. This must pass the Task 6.4 test.
+  - Persist the chosen language as a new `language` config key (mirror it in `localStorage` for pre-render access,
+    like `handedness`); update `docs/state.md` and check `docs/versioning.md`.
+
+- [ ] **Task 8.3.4: Translation Glossary and Key-Parity Test**
+  - Done: `docs/glossary.md` lists the main English terms and the intended impact of each, and
+    `docs/translation-guide.md` explains the tone. Both are guidance for translators, not per-language word tables.
+  - Locales are JSON-only (see `docs/decisions.md`); the test reads every locale listed in
+    `public/locales/manifest.json`.
+  - Add a test asserting that every locale defines exactly the same keys as the default locale, that no value is
+    empty, and that interpolation placeholders match across locales.
+
+- [ ] **Task 8.3.5: Right-to-Left Layout Review (Only When an RTL Locale Is Added)**
+  - Convert physical CSS properties (`margin-left`, `left`, `text-align: left`, etc.) to logical ones where needed.
+  - Decide whether `handedness` stays a physical left/right setting under RTL (it should, because it describes the
+    user's hand, not reading direction) and verify the menu, edit buttons, and graph axes still behave correctly.
+  - Do not start this until an RTL locale actually exists.
+
+- [x] **Task 8.4: Shared Test Harness & Helper Utilities**
+  - Extract repetitive JSDOM bootstrapping, IndexedDB mocking, matchMedia/serviceWorker polyfills, and helper functions
+    into a centralized `tests/test-utils.js` harness.
+  - Refactor all test suites (`drawer.test.js`, `graph_rendering.test.js`, `checkin_persistence.test.js`,
+    `transitions.test.js`) to consume the shared harness, eliminating code duplication and WebStorm inspection
+    warnings.
+
+- [x] **Task 8.5: Rename `STATE.historyTimeRange` to Reflect Zoom-Preset Semantics**
+  - Timeframe filtering was retired (Tasks 9.2–9.3), but `STATE.historyTimeRange` (`public/js/state.js`) still uses
+    the filter-era name and the `'7d' | '14d' | '30d' | '90d' | 'all'` comment. It now records only which zoom-preset
+    button is active.
+  - Rename it to something accurate (e.g. `historyActiveZoomPreset`) in `state.js`, `ui/history-graph.js`,
+    `tests/graph.test.js`, and `tests/test-utils.js`. Keep behavior identical.
+  - Update the `STATE` block in `docs/state.md` in the same edit so the field name and comment match the code.
+
+- [x] **Task 8.6: Retire Legacy `menuSide` Config Fallback**
+  - `handedness` replaced `menuSide` (the 2026-08-13 handedness decision), but `ui/settings-menu.js` still reads
+    `getConfig('menuSide')` and `localStorage 'menuSide'` as fallbacks, and `tests/handedness.test.js` (test 5)
+    covers them.
+  - Decide whether to migrate on load (copy any existing `menuSide` value into `handedness`, then delete the legacy
+    key from IndexedDB and `localStorage`) or drop the fallback outright. Removing it without migrating would
+    silently reset handedness for existing users, so a one-time migration is the safer default.
+  - Remove the fallback reads, update or replace the backward-compatibility test, and confirm `docs/state.md` lists
+    only `handedness` (it already does).
+  - Note: deleting a stored config key is a schema/config change, so check `docs/versioning.md` for whether a bump
+    is needed.
+
+- [x] **Task 8.7: Verify `decisions.md` Against the Code and Tests**
+  - `docs/decisions.md` was rewritten as standing constraints rather than a dated log. Confirm that each rule matches
+    current behavior, and that each `(Enforced in: ...)` reference points at a real test.
+  - Add tests for any rule that has no enforcement (candidates: the `score: 0` / `-1` sentinel ban, the
+    `SEED_VERSION` bump requirement, the no-hard-delete rule for questions, and export including archived questions).
+  - Remove or correct any rule the code does not follow, or record the discrepancy as a bug in **Bugs and Issues**.
+
+- [x] **Task 8.8: Documentation Consistency Pass**
+  - Fix contradictions between the docs and the code or each other, verifying against the code each time:
+    - `docs/dataset-guidelines.md` schema is outdated: no `originalText`, `tags`, or `responseType`; uses `menuSide`
+      and `contrast: "low"`; shows `seedVersion: 3`.
+    - `docs/state.md` calls `decisions.md` "append-only"; `docs/versioning.md` says it "logs rationale for bumps".
+      Both contradict `AGENTS.md` and the header of `decisions.md`.
+    - `docs/state.md` documents `contrast` as `'standard'` or `'high'`, but `index.html` uses `data-contrast="low"`.
+      Determine which is correct, and fix the docs or file a bug in **Bugs and Issues**.
+    - `biome.json` uses `lineWidth: 100`; `AGENTS.md` specifies a 120-column limit. Align them.
+    - `docs/todo.md`: Documentation & Final Cleanup appeared before History View; Task 8.4 references a
+      nonexistent `session_persistence.test.js`; several older tasks still mention `app.js` and `logs` where the code
+      now uses modules and `entries`.
+  - Docs-only change; no version bump.
+
+- [x] **Task 8.9: Record Product Non-Goals in `decisions.md` (Developer Decision Required)**
+  - **Ask the developer which of these are permanent non-goals** before writing anything: push notifications or
+    reminders, accounts or cloud sync (the README says others may fork for this), analytics or telemetry of any
+    kind, and advertising.
+  - For each confirmed item, add a standing-constraint entry to `docs/decisions.md` in the existing
+    **Rule.** Why. format, so future agents stop and ask rather than re-litigating it.
+
+- [ ] **Task 8.10: CI — Run Tests and Lint Before Deploy**
+  - `.github/workflows/static.yml` deploys `public/` to Pages on every push to `main` without running `npm test` or
+    `npm run lint`. Add a workflow (or a prior job in the same one) that runs `npm ci`, `npm run lint`, and
+    `npm test`, also on pull requests, and make the deploy job depend on it.
+  - Dev dependencies are acceptable here; do not introduce any runtime dependency or build step for `public/`.
+
+- [ ] **Task 8.11: Repository Community and Policy Files**
+  - Add a `SECURITY.md` (how to report a vulnerability or a privacy issue) and a `CONTRIBUTING.md` that points to
+    `AGENTS.md`, `docs/decisions.md`, and the donation terms ("donors have no influence on development").
+  - Add a plain-language privacy statement (what is stored, where, that nothing is transmitted) and link it from
+    the README and the Task 2.14 About view.
+
+- [ ] **Task 8.12: Custom Domain Setup**
+  - The README reserves `high-and-low.app` (primary) and `highandlow.app` (secondary). Add a `public/CNAME` file,
+    document the DNS and GitHub Pages settings steps, and configure the secondary domain to redirect to the primary.
+  - Verify the service worker scope, `manifest.json` `start_url`, and all asset paths still work on both the domain
+    root and the old sub-path (per the relative-path convention in `AGENTS.md`).
+
+- [ ] **Task 8.13: 1.0 Readiness Checklist**
+  - Track the prerequisites in `docs/versioning.md` as concrete steps: remove the testing banner (Task 1.3 switch in
+    `style.css`), declare the `HighAndLowDB` schema and backup format stable with a documented migration policy,
+    confirm Tasks 7.1–7.4 are closed, and confirm the About, privacy, and safety-resource decisions (Tasks 2.14,
+    2.16, 8.11) are done.
+  - Note the professional mental-health and accessibility reviews from the README as recommended, and decide
+    explicitly whether they block 1.0.
+  - Do not bump to 1.0.0 as part of this task; it only produces the checklist.
