@@ -101,6 +101,9 @@ Secondary or stretch goals include:
   - Needs a formal organizational charter.
 
 ## Project Outlook
+I have currently done all I can without the review of a qualified psychotherapist. Once I garner the assistance of one,
+I will begin working on this project again.
+
 I cannot promise to maintain High & Low forever. However, the app is designed so that it does not need endless
 updates to stay useful. Just as you do not need continuous updates for a screwdriver to remain effective, my goal is
 to complete the core design and then step back from adding unnecessary new features.
