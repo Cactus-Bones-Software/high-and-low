@@ -127,6 +127,6 @@ High & Low is built to be straightforward, fast, and completely independent of t
 - **Works Everywhere Offline**: You can install it on your home screen or desktop like an app, and it works
   seamlessly without an internet connection.
 
-For technical contributors who want to explore the architecture, data structures, and design history:
+For technical contributors who want to explore the architecture, data structures, and design constraints:
 - **[`docs/state.md`](docs/state.md)**: Current technical specifications, storage schemas, and settings keys.
-- **[`docs/decisions.md`](docs/decisions.md)**: Chronological record of architectural decisions and rationale.
+- **[`docs/decisions.md`](docs/decisions.md)**: Standing design constraints and the reasoning behind them.
