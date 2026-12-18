@@ -64,9 +64,6 @@ as long as you agree with the following:
   suggestions from anyone, but decisions will never be driven by money.
 - There will be no tiered perks or early access. Everyone gets the exact same application, regardless of what
   someone has or hasn't donated.
-- The 'Thank You' section here and in the about section of the app will only include real-world names. Internet
-  pseudonyms can sometimes be inappropriate in ways that make my weak stomach queasy. I apologize for my weak
-  constitution. If you wish to remain anonymous, you only have to ask.
 
 ### Donation Sources
 Donations are accepted from the following sources:
